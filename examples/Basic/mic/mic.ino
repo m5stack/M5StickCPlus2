@@ -28,7 +28,8 @@ static int16_t *rec_data;
 #define PIN_CLK  0
 #define PIN_DATA 34
 
-void setup(void) {
+void setup(void)
+{
     auto cfg = M5.config();
 
     StickCP2.begin(cfg);
@@ -55,7 +56,8 @@ void setup(void) {
     StickCP2.Display.drawString("REC", 120, 3);
 }
 
-void loop(void) {
+void loop(void)
+{
     StickCP2.update();
 
     if (StickCP2.Mic.isEnabled()) {
@@ -69,8 +71,7 @@ void loop(void) {
                 w = record_length - 1;
             }
             for (int32_t x = 0; x < w; ++x) {
-                StickCP2.Display.writeFastVLine(x, prev_y[x], prev_h[x],
-                                                TFT_BLACK);
+                StickCP2.Display.writeFastVLine(x, prev_y[x], prev_h[x], TFT_BLACK);
                 int32_t y1 = (data[x] >> shift);
                 int32_t y2 = (data[x + 1] >> shift);
                 if (y1 > y2) {
@@ -103,8 +104,7 @@ void loop(void) {
         StickCP2.Mic.config(cfg);
         StickCP2.Display.clear();
         StickCP2.Display.fillCircle(70, 15, 8, GREEN);
-        StickCP2.Display.drawString("NF:" + String(cfg.noise_filter_level), 120,
-                                    3);
+        StickCP2.Display.drawString("NF:" + String(cfg.noise_filter_level), 120, 3);
 
     } else if (StickCP2.BtnA.wasClicked()) {
         if (StickCP2.Speaker.isEnabled()) {
@@ -117,18 +117,14 @@ void loop(void) {
             StickCP2.Mic.end();
             StickCP2.Speaker.begin();
 
-            StickCP2.Display.fillTriangle(70 - 8, 15 - 8, 70 - 8, 15 + 8,
-                                          70 + 8, 15, 0x1c9f);
+            StickCP2.Display.fillTriangle(70 - 8, 15 - 8, 70 - 8, 15 + 8, 70 + 8, 15, 0x1c9f);
             StickCP2.Display.drawString("PLAY", 120, 3);
             int start_pos = rec_record_idx * record_length;
             if (start_pos < record_size) {
-                StickCP2.Speaker.playRaw(&rec_data[start_pos],
-                                         record_size - start_pos,
-                                         record_samplerate, false, 1, 0);
+                StickCP2.Speaker.playRaw(&rec_data[start_pos], record_size - start_pos, record_samplerate, false, 1, 0);
             }
             if (start_pos > 0) {
-                StickCP2.Speaker.playRaw(rec_data, start_pos, record_samplerate,
-                                         false, 1, 0);
+                StickCP2.Speaker.playRaw(rec_data, start_pos, record_samplerate, false, 1, 0);
             }
             do {
                 delay(1);

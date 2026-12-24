@@ -16,7 +16,8 @@
 
 #include "M5StickCPlus2.h"
 
-void setup() {
+void setup()
+{
     auto cfg = M5.config();
     StickCP2.begin(cfg);
     StickCP2.Display.setRotation(3);
@@ -24,12 +25,12 @@ void setup() {
     StickCP2.Display.setTextDatum(middle_center);
     StickCP2.Display.setTextFont(&fonts::Orbitron_Light_24);
     StickCP2.Display.setTextSize(1);
-    StickCP2.Display.drawString("Random graphics", StickCP2.Display.width() / 2,
-                                StickCP2.Display.height() / 2);
+    StickCP2.Display.drawString("Random graphics", StickCP2.Display.width() / 2, StickCP2.Display.height() / 2);
     delay(1500);
 }
 
-void loop() {
+void loop()
+{
     int x         = rand() % StickCP2.Display.width();
     int y         = rand() % StickCP2.Display.height();
     int r         = (StickCP2.Display.width() >> 4) + 2;

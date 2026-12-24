@@ -16,7 +16,8 @@
 
 #include "M5StickCPlus2.h"
 
-void setup() {
+void setup()
+{
     auto cfg = M5.config();
     StickCP2.begin(cfg);
     StickCP2.Display.setRotation(1);
@@ -26,7 +27,8 @@ void setup() {
     StickCP2.Display.setTextSize(1);
 }
 
-void loop() {
+void loop()
+{
     StickCP2.Display.clear();
     int vol = StickCP2.Power.getBatteryVoltage();
     StickCP2.Display.setCursor(10, 30);

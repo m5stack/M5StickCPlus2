@@ -28,7 +28,8 @@
 uint8_t sCommand = 0x34;
 uint8_t sRepeats = 0;
 
-void setup() {
+void setup()
+{
     auto cfg = M5.config();
     StickCP2.begin(cfg);
     StickCP2.Display.setRotation(1);
@@ -41,7 +42,8 @@ void setup() {
     IrSender.setSendPin(IR_TX_PIN);
 }
 
-void loop() {
+void loop()
+{
     Serial.println();
     Serial.print(F("Send now: address=0x1111, command=0x"));
     Serial.print(sCommand, HEX);
@@ -50,14 +52,11 @@ void loop() {
     Serial.println();
 
     StickCP2.Display.clear();
-    StickCP2.Display.drawString("IR NEC SEND", StickCP2.Display.width() / 2,
-                                StickCP2.Display.height() / 2 - 40);
+    StickCP2.Display.drawString("IR NEC SEND", StickCP2.Display.width() / 2, StickCP2.Display.height() / 2 - 40);
 
-    StickCP2.Display.drawString("ADDR:0x1111", StickCP2.Display.width() / 2,
-                                StickCP2.Display.height() / 2);
+    StickCP2.Display.drawString("ADDR:0x1111", StickCP2.Display.width() / 2, StickCP2.Display.height() / 2);
 
-    StickCP2.Display.drawString("CMD:0x" + String(sCommand, HEX),
-                                StickCP2.Display.width() / 2,
+    StickCP2.Display.drawString("CMD:0x" + String(sCommand, HEX), StickCP2.Display.width() / 2,
                                 StickCP2.Display.height() / 2 + 40);
 
     Serial.println(F("Send standard NEC with 16 bit address"));

@@ -16,7 +16,8 @@
 
 #include <M5StickCPlus2.h>
 
-void setup(void) {
+void setup(void)
+{
     auto cfg = M5.config();
     StickCP2.begin(cfg);
 
@@ -29,11 +30,11 @@ void setup(void) {
     Serial.println("Press Btn to sleep");
     Serial.println("After 5s Wakeup");
 
-    StickCP2.Display.drawString("BtnA Sleep 5s", StickCP2.Display.width() / 2,
-                                StickCP2.Display.height() / 2);
+    StickCP2.Display.drawString("BtnA Sleep 5s", StickCP2.Display.width() / 2, StickCP2.Display.height() / 2);
 }
 
-void loop(void) {
+void loop(void)
+{
     StickCP2.update();
 
     if (StickCP2.BtnA.wasPressed()) {

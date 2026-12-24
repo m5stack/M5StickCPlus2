@@ -16,7 +16,8 @@
 
 #include "M5StickCPlus2.h"
 
-void setup() {
+void setup()
+{
     auto cfg = M5.config();
     StickCP2.begin(cfg);
     StickCP2.Display.setRotation(1);
@@ -26,7 +27,8 @@ void setup() {
     StickCP2.Display.setTextSize(1);
 }
 
-void loop(void) {
+void loop(void)
+{
     auto imu_update = StickCP2.Imu.update();
     if (imu_update) {
         StickCP2.Display.setCursor(0, 40);
@@ -48,16 +50,12 @@ void loop(void) {
         // data.value;  // all sensor 9values array [0~2]=accel / [3~5]=gyro /
         //              // [6~8]=mag
 
-        Serial.printf("ax:%f  ay:%f  az:%f\r\n", data.accel.x, data.accel.y,
-                      data.accel.z);
-        Serial.printf("gx:%f  gy:%f  gz:%f\r\n", data.gyro.x, data.gyro.y,
-                      data.gyro.z);
+        Serial.printf("ax:%f  ay:%f  az:%f\r\n", data.accel.x, data.accel.y, data.accel.z);
+        Serial.printf("gx:%f  gy:%f  gz:%f\r\n", data.gyro.x, data.gyro.y, data.gyro.z);
 
         StickCP2.Display.printf("IMU:\r\n");
-        StickCP2.Display.printf("%0.2f %0.2f %0.2f\r\n", data.accel.x,
-                                data.accel.y, data.accel.z);
-        StickCP2.Display.printf("%0.2f %0.2f %0.2f\r\n", data.gyro.x,
-                                data.gyro.y, data.gyro.z);
+        StickCP2.Display.printf("%0.2f %0.2f %0.2f\r\n", data.accel.x, data.accel.y, data.accel.z);
+        StickCP2.Display.printf("%0.2f %0.2f %0.2f\r\n", data.gyro.x, data.gyro.y, data.gyro.z);
     }
     delay(100);
 }

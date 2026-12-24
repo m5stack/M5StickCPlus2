@@ -43,7 +43,8 @@
 
 #include <M5StickCPlus2.h>
 
-void setup(void) {
+void setup(void)
+{
     StickCP2.begin();
 
     StickCP2.Display.setRotation(1);
@@ -95,52 +96,40 @@ void setup(void) {
     Serial.println("\r\n NTP Connected.");
 
     time_t t = time(nullptr) + 1;  // Advance one second.
-    while (t > time(nullptr))
-        ;  /// Synchronization in seconds
+    while (t > time(nullptr));     /// Synchronization in seconds
     StickCP2.Rtc.setDateTime(gmtime(&t));
 }
 
-void loop(void) {
-    static constexpr const char* const wd[7] = {"Sun", "Mon", "Tue", "Wed",
-                                                "Thr", "Fri", "Sat"};
+void loop(void)
+{
+    static constexpr const char* const wd[7] = {"Sun", "Mon", "Tue", "Wed", "Thr", "Fri", "Sat"};
 
     delay(500);
 
     auto dt = StickCP2.Rtc.getDateTime();
-    Serial.printf("RTC   UTC  :%04d/%02d/%02d (%s)  %02d:%02d:%02d\r\n",
-                  dt.date.year, dt.date.month, dt.date.date,
-                  wd[dt.date.weekDay], dt.time.hours, dt.time.minutes,
-                  dt.time.seconds);
+    Serial.printf("RTC   UTC  :%04d/%02d/%02d (%s)  %02d:%02d:%02d\r\n", dt.date.year, dt.date.month, dt.date.date,
+                  wd[dt.date.weekDay], dt.time.hours, dt.time.minutes, dt.time.seconds);
     StickCP2.Display.setCursor(0, 0);
-    StickCP2.Display.printf("RTC   UTC  :%04d/%02d/%02d (%s)  %02d:%02d:%02d",
-                            dt.date.year, dt.date.month, dt.date.date,
-                            wd[dt.date.weekDay], dt.time.hours, dt.time.minutes,
-                            dt.time.seconds);
+    StickCP2.Display.printf("RTC   UTC  :%04d/%02d/%02d (%s)  %02d:%02d:%02d", dt.date.year, dt.date.month,
+                            dt.date.date, wd[dt.date.weekDay], dt.time.hours, dt.time.minutes, dt.time.seconds);
 
     /// ESP32 internal timer
     auto t = time(nullptr);
     {
         auto tm = gmtime(&t);  // for UTC.
-        Serial.printf("ESP32 UTC  :%04d/%02d/%02d (%s)  %02d:%02d:%02d\r\n",
-                      tm->tm_year + 1900, tm->tm_mon + 1, tm->tm_mday,
-                      wd[tm->tm_wday], tm->tm_hour, tm->tm_min, tm->tm_sec);
+        Serial.printf("ESP32 UTC  :%04d/%02d/%02d (%s)  %02d:%02d:%02d\r\n", tm->tm_year + 1900, tm->tm_mon + 1,
+                      tm->tm_mday, wd[tm->tm_wday], tm->tm_hour, tm->tm_min, tm->tm_sec);
         StickCP2.Display.setCursor(0, 20);
-        StickCP2.Display.printf(
-            "ESP32 UTC  :%04d/%02d/%02d (%s)  %02d:%02d:%02d",
-            tm->tm_year + 1900, tm->tm_mon + 1, tm->tm_mday, wd[tm->tm_wday],
-            tm->tm_hour, tm->tm_min, tm->tm_sec);
+        StickCP2.Display.printf("ESP32 UTC  :%04d/%02d/%02d (%s)  %02d:%02d:%02d", tm->tm_year + 1900, tm->tm_mon + 1,
+                                tm->tm_mday, wd[tm->tm_wday], tm->tm_hour, tm->tm_min, tm->tm_sec);
     }
 
     {
         auto tm = localtime(&t);  // for local timezone.
-        Serial.printf("ESP32 %s:%04d/%02d/%02d (%s)  %02d:%02d:%02d\r\n",
-                      NTP_TIMEZONE, tm->tm_year + 1900, tm->tm_mon + 1,
-                      tm->tm_mday, wd[tm->tm_wday], tm->tm_hour, tm->tm_min,
-                      tm->tm_sec);
+        Serial.printf("ESP32 %s:%04d/%02d/%02d (%s)  %02d:%02d:%02d\r\n", NTP_TIMEZONE, tm->tm_year + 1900,
+                      tm->tm_mon + 1, tm->tm_mday, wd[tm->tm_wday], tm->tm_hour, tm->tm_min, tm->tm_sec);
         StickCP2.Display.setCursor(0, 40);
-        StickCP2.Display.printf("ESP32 %s:%04d/%02d/%02d (%s)  %02d:%02d:%02d",
-                                NTP_TIMEZONE, tm->tm_year + 1900,
-                                tm->tm_mon + 1, tm->tm_mday, wd[tm->tm_wday],
-                                tm->tm_hour, tm->tm_min, tm->tm_sec);
+        StickCP2.Display.printf("ESP32 %s:%04d/%02d/%02d (%s)  %02d:%02d:%02d", NTP_TIMEZONE, tm->tm_year + 1900,
+                                tm->tm_mon + 1, tm->tm_mday, wd[tm->tm_wday], tm->tm_hour, tm->tm_min, tm->tm_sec);
     }
 }

@@ -16,7 +16,8 @@
 
 #include "M5StickCPlus2.h"
 
-void draw_function(LovyanGFX* gfx) {
+void draw_function(LovyanGFX* gfx)
+{
     int x      = rand() % gfx->width();
     int y      = rand() % gfx->height();
     int r      = (gfx->width() >> 4) + 2;
@@ -24,7 +25,8 @@ void draw_function(LovyanGFX* gfx) {
     gfx->fillRect(x - r, y - r, r * 2, r * 2, c);
 }
 
-void setup() {
+void setup()
+{
     auto cfg = M5.config();
     StickCP2.begin(cfg);
     int textsize = StickCP2.Display.height() / 60;
@@ -34,7 +36,8 @@ void setup() {
     StickCP2.Display.setTextSize(textsize);
 }
 
-void loop() {
+void loop()
+{
     int x      = rand() % StickCP2.Display.width();
     int y      = rand() % StickCP2.Display.height();
     int r      = (StickCP2.Display.width() >> 4) + 2;
